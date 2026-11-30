@@ -1,0 +1,22 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #%]
+
+[% IF error == "keycloak_auth_error" %]
+  [% title = "Keycloak Authentication Error" %]
+  An error occurred while authenticating with Keycloak Single Sign-On (SSO):
+  <p style="padding: 10px; background-color: #fee2e2; border-left: 4px solid #ef4444; color: #991b1b; font-family: monospace;">
+    [% reason FILTER html %]
+  </p>
+  <p>
+    <a href="keycloak_login.cgi">Try logging in again with Keycloak</a>
+    &nbsp;|&nbsp;
+    <a href="index.cgi?GoAheadAndLogIn=1">Standard Login Page</a>
+  </p>
+[% ELSIF error == "keycloak_disabled" %]
+  [% title = "Keycloak Authentication Disabled" %]
+  Keycloak Single Sign-On is currently disabled on this Bugzilla instance.
+  Please contact your system administrator or use the
+  <a href="index.cgi?GoAheadAndLogIn=1">standard login page</a>.
+[% END %]

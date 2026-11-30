@@ -1,0 +1,44 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #%]
+
+[%
+   title = "Keycloak IAM Authentication"
+   desc = "Configure OpenID Connect (OIDC) and SAML 2.0 Single Sign-On (SSO) using Keycloak Identity and Access Management"
+%]
+
+[% param_descs = {
+  keycloak_enabled => "Enable or disable Single Sign-On (SSO) authentication via Keycloak.",
+
+  keycloak_server_url => "The public base URL where users' browsers reach Keycloak (e.g. <code>http://localhost:8081</code> or <code>https://auth.example.com</code>). Do not include <code>/realms/...</code> in this base URL.",
+
+  keycloak_internal_url => "Optional: The internal backchannel URL Bugzilla uses to connect to Keycloak for token exchange and userinfo requests (e.g. <code>http://keycloak:8080</code> when running in Docker). Leave blank to use <code>keycloak_server_url</code>.",
+
+  keycloak_realm => "The Keycloak Realm name configured for Bugzilla (e.g. <code>master</code> or <code>bugzilla</code>).",
+
+  keycloak_protocol => "The authentication protocol to use with Keycloak:
+                        <ul>
+                          <li><b>oidc</b>: OpenID Connect (OAuth 2.0) - recommended for modern deployments (fast, JSON-based).</li>
+                          <li><b>saml</b>: SAML 2.0 WebSSO protocol.</li>
+                          <li><b>both</b>: Offer both OIDC and SAML login options to users.</li>
+                        </ul>",
+
+  keycloak_oidc_client_id => "The Client ID registered in Keycloak under the OpenID Connect protocol (e.g. <code>bugzilla</code>).",
+
+  keycloak_oidc_client_secret => "The Client Secret for confidential OIDC clients (found in Keycloak: Client &gt; Credentials tab). Leave blank if using a public client.",
+
+  keycloak_oidc_scope => "The OAuth 2.0 scopes requested during OIDC authorization. Default is <code>openid email profile</code>.",
+
+  keycloak_oidc_user_attr => "The claim to map as the Bugzilla login name (<code>email</code> or <code>preferred_username</code>). Default is <code>email</code>.",
+
+  keycloak_saml_entity_id => "The Service Provider (SP) Entity ID registered in Keycloak for SAML (e.g. <code>bugzilla</code> or your Bugzilla root URL).",
+
+  keycloak_saml_idp_sso_url => "Keycloak SAML SingleSignOnService URL. If left blank, it will automatically default to <code>&lt;server_url&gt;/realms/&lt;realm&gt;/protocol/saml</code>.",
+
+  keycloak_saml_cert => "Keycloak's SAML IdP X.509 certificate for signature verification (from Keycloak Realm Settings &gt; Keys &gt; Certificate).",
+
+  keycloak_auto_create_user => "When enabled, a new Bugzilla account is automatically created upon first successful login via Keycloak.",
+
+  keycloak_button_text => "The label displayed on the login button (e.g. <code>Log in with Keycloak</code>).",
+} %]

@@ -1,0 +1,41 @@
+[%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+  #%]
+
+[% IF Param('keycloak_enabled') %]
+  <div class="keycloak-sso-wrapper" style="margin: 25px 0; text-align: center; max-width: 450px;">
+    <div style="display: flex; align-items: center; justify-content: center; margin: 15px 0;">
+      <span style="border-top: 1px solid #d0d7de; flex-grow: 1;"></span>
+      <span style="padding: 0 12px; color: #57606a; font-size: 12px; font-weight: bold; text-transform: uppercase;">Or sign in with</span>
+      <span style="border-top: 1px solid #d0d7de; flex-grow: 1;"></span>
+    </div>
+
+    [% IF Param('keycloak_protocol') == 'oidc' || Param('keycloak_protocol') == 'both' %]
+      <div style="margin: 8px 0;">
+        <a href="keycloak_login.cgi?protocol=oidc[% IF target %]&amp;target=[% target FILTER uri %][% END %]"
+           class="keycloak-btn keycloak-oidc-btn"
+           style="display: inline-flex; align-items: center; justify-content: center; background-color: #0088ce; color: #ffffff; width: 100%; box-sizing: border-box; padding: 10px 16px; font-size: 14px; font-weight: 600; text-decoration: none; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.12); transition: background-color 0.2s;">
+          <svg style="width: 18px; height: 18px; margin-right: 10px; fill: currentColor;" viewBox="0 0 24 24">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
+          </svg>
+          [% IF Param('keycloak_protocol') == 'both' %]Log in with Keycloak (OIDC)[% ELSE %][% Param('keycloak_button_text') FILTER html %][% END %]
+        </a>
+      </div>
+    [% END %]
+
+    [% IF Param('keycloak_protocol') == 'saml' || Param('keycloak_protocol') == 'both' %]
+      <div style="margin: 8px 0;">
+        <a href="keycloak_login.cgi?protocol=saml[% IF target %]&amp;target=[% target FILTER uri %][% END %]"
+           class="keycloak-btn keycloak-saml-btn"
+           style="display: inline-flex; align-items: center; justify-content: center; background-color: #2b4380; color: #ffffff; width: 100%; box-sizing: border-box; padding: 10px 16px; font-size: 14px; font-weight: 600; text-decoration: none; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.12); transition: background-color 0.2s;">
+          <svg style="width: 18px; height: 18px; margin-right: 10px; fill: currentColor;" viewBox="0 0 24 24">
+            <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+          </svg>
+          [% IF Param('keycloak_protocol') == 'both' %]Log in with Keycloak (SAML)[% ELSE %][% Param('keycloak_button_text') FILTER html %][% END %]
+        </a>
+      </div>
+    [% END %]
+  </div>
+[% END %]
+
